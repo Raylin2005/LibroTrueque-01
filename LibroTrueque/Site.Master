@@ -1,0 +1,43 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="LibroTrueque.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LibroTrueque</title>
+    <link href="~/Content/Estilos.css" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <header>
+            <strong>LibroTrueque</strong>
+
+            <nav>
+                <asp:HyperLink runat="server" NavigateUrl="~/Default.aspx">Inicio</asp:HyperLink>
+
+                <asp:PlaceHolder ID="phUsuario" runat="server">
+                    <asp:HyperLink runat="server" NavigateUrl="~/MisLibros.aspx">Mis libros</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Necesito.aspx">Necesito</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Catalogo.aspx">Catálogo</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Intercambios.aspx">Intercambios</asp:HyperLink>
+                    <asp:Label ID="lblUsuario" runat="server" />
+                    <asp:LinkButton ID="btnSalir" runat="server" OnClick="btnSalir_Click"
+                        CausesValidation="false">Salir</asp:LinkButton>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phVisitante" runat="server">
+                    <asp:HyperLink runat="server" NavigateUrl="~/Login.aspx">Entrar</asp:HyperLink>
+                    <asp:HyperLink runat="server" NavigateUrl="~/Registro.aspx">Registrarse</asp:HyperLink>
+                </asp:PlaceHolder>
+            </nav>
+        </header>
+
+        <div class="contenedor">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+    </form>
+</body>
+</html>
